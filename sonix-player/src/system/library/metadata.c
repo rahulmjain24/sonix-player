@@ -1012,6 +1012,22 @@ static void id3_txxx(song_metadata_t *out, uint8_t encoding, const uint8_t *data
 		return;
 	}
 
+	// Lyrics as a user-defined frame instead of USLT: what ffmpeg (and so
+	// yt-dlp) and a few taggers write.
+	if (strcmp(key, "LYRICS") == 0 || strcmp(key, "UNSYNCEDLYRICS") == 0 || strcmp(key, "UNSYNCED LYRICS") == 0 ||
+		strcmp(key, "SYNCEDLYRICS") == 0) {
+		if (lyrics_wanted) {
+			size_t size = value_len * 2 + 16;
+			char *text = malloc(size);
+			if (text) {
+				id3_decode_text(encoding, value, value_len, text, size);
+				lyrics_offer(text, strlen(text));
+				free(text);
+			}
+		}
+		return;
+	}
+
 	char text[256];
 	id3_decode_text(encoding, value, value_len, text, sizeof(text));
 	if (strcmp(key, "SERIES") == 0) {
@@ -2260,7 +2276,8 @@ static void read_mp4_metadata(const char *filepath, song_metadata_t *out) {
 static void apev2_tag_cb(void *user, const char *key, const char *value) {
 	song_metadata_t *out = (song_metadata_t *)user;
 
-	if (strcasecmp(key, "Lyrics") == 0 || strcasecmp(key, "UnsyncedLyrics") == 0) {
+	if (strcasecmp(key, "Lyrics") == 0 || strcasecmp(key, "UnsyncedLyrics") == 0 ||
+		strcasecmp(key, "Unsynced Lyrics") == 0 || strcasecmp(key, "SyncedLyrics") == 0) {
 		lyrics_offer(value, strlen(value));
 		return;
 	}

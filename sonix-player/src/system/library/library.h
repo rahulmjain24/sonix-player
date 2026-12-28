@@ -418,8 +418,9 @@ long library_track_duration(const char *path);
 bool library_fav_toggle(const char *path, const char *name, const char *artist);
 
 // One more play of `path`, counted for the Most played list. Called once a
-// play has gone on long enough to count (playcount.h).
-void library_note_play(const char *path);
+// play has gone on long enough to count (playcount.h). True when it was: false
+// for a file the index does not have.
+bool library_note_play(const char *path);
 
 // The history of what the queue has played: one entry each time a track was
 // left, finished or skipped (playhistory.h), oldest first. Only the latest

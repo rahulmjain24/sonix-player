@@ -8,6 +8,8 @@
 #include "src/system/library/audiobookdb.h"
 #include "src/system/device/clock.h"
 #include "src/system/library/library.h"
+#include "src/system/library/listenlog.h"
+#include "src/system/library/playcount.h"
 #include "src/system/core/logging.h"
 #include "src/system/bluetooth/btlog.h"
 #include "src/system/streaming/qobuzcache.h"
@@ -165,8 +167,10 @@ void factoryreset_run(void) {
 	// as usb.c, which has the same problem, since one open descriptor makes the
 	// unmount fail.
 	audio_stop();
+	playcount_flush();
 	library_close();
 	audiobookdb_close();
+	listenlog_set_root(NULL);
 	logging_suspend_for_usb();
 	btlog_card_release();
 

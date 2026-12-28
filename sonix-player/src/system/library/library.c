@@ -2205,10 +2205,11 @@ bool library_fav_toggle(const char *path, const char *name, const char *artist) 
 	return now_favourite;
 }
 
-void library_note_play(const char *path) {
+bool library_note_play(const char *path) {
 	if (!path || !path[0]) {
-		return;
+		return false;
 	}
+	bool counted = false;
 	pthread_mutex_lock(&db_lock);
 	sqlite3_stmt *stmt = NULL;
 	// An upsert and not INSERT OR REPLACE: the row keeps its row id, so an open
@@ -2231,10 +2232,12 @@ void library_note_play(const char *path) {
 			fprintf(stderr, "library: play of '%s' not counted: %s\n", path, sqlite3_errmsg(db));
 		} else if (sqlite3_changes(db) > 0) {
 			printf("library: play of '%s' counted\n", path);
+			counted = true;
 		}
 		sqlite3_finalize(stmt);
 	}
 	pthread_mutex_unlock(&db_lock);
+	return counted;
 }
 
 void library_history_add(const char *path, const char *name, const char *artist, long long played_at) {
