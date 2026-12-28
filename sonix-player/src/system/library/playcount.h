@@ -17,6 +17,9 @@
 // for the Most played list, kept only for tracks the library has indexed) and,
 // when they are switched on, to the scrobblers (lastfm_note_play,
 // listenbrainz_note_play), which only decide what to send and when.
+//
+// A play the library has counted also gets a row in the listening log
+// (listenlog.h), kept up to date with how much of it was heard until it ends.
 // ---------------------------------------------------------------------------
 
 // The play under way, as handed to the scrobblers. Strings are "" while not
@@ -36,6 +39,10 @@ typedef struct {
 
 // Starts the once-a-second timer. GUI thread, after lv_init() and the audio.
 void playcount_init(void);
+
+// Writes how much has been heard of the play under way to the listening log,
+// before returning. The power going off, the card going away. Any thread.
+void playcount_flush(void);
 
 // Last.fm's rule for a play that counts: a track of at least 30 seconds,
 // listened to for half its length or for four minutes, whichever comes first.

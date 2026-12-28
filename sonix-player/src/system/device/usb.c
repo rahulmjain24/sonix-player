@@ -16,6 +16,7 @@
 
 #include "src/system/library/audiobookdb.h"
 #include "src/system/library/library.h"
+#include "src/system/library/listenlog.h"
 #include "src/system/core/logging.h"
 #include "src/system/bluetooth/btlog.h"
 #include "src/system/device/sysserver.h"
@@ -707,6 +708,7 @@ static void storage_export(void) {
 	audio_stop();
 	library_close();
 	audiobookdb_close();
+	listenlog_set_root(NULL);
 	logging_suspend_for_usb();
 	btlog_card_release();
 
@@ -849,6 +851,7 @@ static void storage_restore(void) {
 	library_open(db_path);
 	snprintf(db_path, sizeof(db_path), "%s/.local/audiobooks.db", sd_mount);
 	audiobookdb_open(db_path);
+	listenlog_set_root(sd_mount);
 	logging_resume_after_usb();
 	btlog_card_attach(sd_mount);
 

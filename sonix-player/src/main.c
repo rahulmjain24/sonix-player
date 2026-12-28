@@ -57,6 +57,7 @@
 #include "src/system/lastfm/lastfm.h"
 #include "src/system/listenbrainz/listenbrainz.h"
 #include "src/system/library/library.h"
+#include "src/system/library/listenlog.h"
 #include "src/system/library/playcount.h"
 #include "src/system/core/logging.h"
 #include "src/system/playback/playlist.h"
@@ -2159,6 +2160,9 @@ int main(int argc, char **argv) {
 		// The audiobook index lives beside it, in its own file.
 		snprintf(db_path, sizeof(db_path), "%s/.local/audiobooks.db", db_root);
 		audiobookdb_open(db_path);
+
+		// And the log of what is listened to, in its own as well.
+		listenlog_set_root(db_root);
 
 		// And the radio's own: the starred stations and the last few played.
 		radio_store_open(db_root);

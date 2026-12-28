@@ -589,7 +589,7 @@ sonix-player/
 │   │   │   ├── input/               key mapping, keyboard layouts, Japanese kana and kanji input
 │   │   │   ├── lastfm/              last.fm scrobbling
 │   │   │   ├── library/             index, tag reading, cover art, playlists, audiobooks, lyrics and
-│   │   │   │                        LRCLIB, play counts
+│   │   │   │                        LRCLIB, play counts, listening log
 │   │   │   ├── listenbrainz/        ListenBrainz scrobbling
 │   │   │   ├── net/                 HTTP, TLS, HLS, mDNS, transfer page
 │   │   │   ├── playback/            queue, play history, device state, audiobooks, sleep timers

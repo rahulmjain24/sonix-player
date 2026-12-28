@@ -10,6 +10,7 @@
 #include "src/system/device/system.h"
 #include "src/system/library/library.h"
 #include "src/system/library/metadata.h"
+#include "src/system/library/playcount.h"
 #include "src/system/playback/audiobook.h"
 #include "src/system/playback/playhistory.h"
 #include "src/system/playback/playlist.h"
@@ -178,6 +179,8 @@ void device_state_remember_note(void) {
 static void flush_book_position(const device_state_t *state) {
 	// And the podcast episode's, which is kept the same way.
 	podcaststate_flush();
+	// How much of the track has been heard, for the listening log.
+	playcount_flush();
 	if (state->live || !audiobook_is_playing() || state->progress_current_secs <= 1.0) {
 		return;
 	}
